@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Ben.Models.Section>
+
+<h3>Mevcut Bölümler</h3>
+
+@if (!Model.Any())
+{
+    <p>Henüz bölüm yok.</p>
+}
+else
+{
+    <ul>
+        @foreach (var sec in Model)
+        {
+            <li>@sec.SectionName (ID: @sec.SectionId)</li>
+        }
+    </ul>
+}

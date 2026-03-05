@@ -1,0 +1,21 @@
+﻿@model List<Ben.Models.Product>
+
+<h2>Ürün Listesi</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Ürün ID'si</th>
+        <th>Ürün Adı</th>
+        <th>Ürün Türü</th>
+        <th>Kayıt Tarihi</th>
+    </tr>
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.ProductId</td>
+            <td>@product.ProductName</td>
+            <td>@product.Type</td>
+            <td>@product.Date.ToString("dd.MM.yyyy HH:mm")</td>
+        </tr>
+    }
+</table>

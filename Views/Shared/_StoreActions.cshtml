@@ -1,0 +1,31 @@
+﻿@model Ben.Models.ViewModels.ProductStoreViewModel
+
+<div id="storeActions">
+    <button id="btnAddProduct" type="button" onclick="showAddSection()">Ürün Ekle</button>
+
+    <form method="post" asp-action="RemoveFromStore" asp-controller="Store" style="display:inline;">
+        <input type="hidden" name="productId" value="@Model.Product.ProductId" />
+        <button type="submit">Ürün Çıkar</button>
+    </form>
+
+    <div id="addSectionArea" style="margin-top:10px; display:none;">
+        <form method="post" asp-action="AddToStore" asp-controller="Store">
+            <input type="hidden" name="productId" value="@Model.Product.ProductId" />
+            <label for="sectionSelect">Bölüm seç:</label>
+            <select id="sectionSelect" name="sectionId" required>
+                <option value="">-- Seçiniz --</option>
+                @foreach (var sec in Model.Sections)
+                {
+                    <option value="@sec.SectionId">@sec.SectionName</option>
+                }
+            </select>
+            <button type="submit">Bitir</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function showAddSection() {
+        document.getElementById('addSectionArea').style.display = 'block';
+    }
+</script>

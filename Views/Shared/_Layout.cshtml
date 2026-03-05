@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ben</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Ben.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            -QR
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li>
+                    <a asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                </li>
+                <li>
+                    <a href="#">İşlemler</a>
+                    <ul>
+                        <li>
+                            <a asp-controller="Product" asp-action="Kayit">Kayıt</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Product" asp-action="ShowProductList">Ürün Listesi</a>
+                        </li>
+                        <li>
+                            <a asp-controller="QR" asp-action="Index">QR Yap</a>
+                        </li>
+                        <li>
+                            <a asp-controller="QR" asp-action="Scan">QR Oku</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Store" asp-action="ShowStoreList">Depo Kayıtları</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Section" asp-action="CreateSection">Bölüm Ekle</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025 Tarık Akçalı.</p>
+            <nav class="footer-nav">
+                <a href="/Home/Index">Ana Sayfa</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

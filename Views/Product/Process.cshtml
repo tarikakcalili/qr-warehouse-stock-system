@@ -1,0 +1,10 @@
+﻿@model Ben.Models.ViewModels.ProductStoreViewModel
+
+<h2>Ürün Bilgileri</h2>
+<p><b>Ad:</b> @Model.Product.ProductName</p>
+<p><b>Tip:</b> @Model.Product.Type</p>
+<p><b>Tarih:</b> @Model.Product.Date.ToString("dd.MM.yyyy HH:mm")</p>
+
+<hr />
+
+@Html.Partial("_StoreActions", Model)

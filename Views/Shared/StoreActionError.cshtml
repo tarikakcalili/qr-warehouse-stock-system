@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Hata";
+    var errorMessage = TempData["ErrorMessage"] as string ?? "Bir hata oluştu.";
+}
+
+<div style="background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 15px; border-radius: 5px; max-width: 500px; margin: 30px auto; text-align: center;">
+    <h2>⚠️ İşlem Başarısız</h2>
+    <p>@errorMessage</p>
+    <a href="@Url.Action("Scan", "QR")" style="color: #721c24; font-weight: bold;">Geri Dön</a>
+</div>

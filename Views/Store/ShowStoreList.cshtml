@@ -1,0 +1,36 @@
+﻿@model List<Ben.Models.Store>
+
+<h2>Store Kayıtları</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Bölüm</th>
+            <th>Giriş Tarihi</th>
+            <th>Çıkış Tarihi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var store in Model)
+        {
+            <tr>
+                <td>@store.ProductId</td>
+                <td>@store.ProductId</td>
+                <td>@store.SectionId</td>
+                <td>@store.ToStoreRegister.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    @if (store.FromStoreExit.HasValue)
+                    {
+                        @store.FromStoreExit.Value.ToString("dd.MM.yyyy HH:mm")
+                    }
+                    else
+                    {
+                        <span>Henüz çıkış yapılmadı</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

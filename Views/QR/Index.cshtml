@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "QR Kod Üretici";
+}
+
+<h2>QR Kod Üretici</h2>
+
+<form method="post" asp-action="Index">
+    <input type="text" name="text" placeholder="QR koda dönüştürülecek metni yaz" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">QR Kod Üret</button>
+</form>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger mt-2">@ViewBag.ErrorMessage</div>
+}
+
+@if (ViewBag.QrImage != null)
+{
+    <h3>Üretilen QR Kod:</h3>
+    <img src="@ViewBag.QrImage" alt="QR Code" />
+}

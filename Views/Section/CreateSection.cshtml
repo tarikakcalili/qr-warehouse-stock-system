@@ -1,0 +1,18 @@
+﻿@model IEnumerable<Ben.Models.Section>
+
+<h2>Bölüm Ekle</h2>
+
+<form method="get" asp-action="CreateSection" id="addSectionForm">
+    <button type="submit">Yeni Bölüm Ekle</button>
+</form>
+@if (ViewBag.SuccessMessage != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @ViewBag.SuccessMessage
+    </p>
+}
+<hr />
+
+<div id="sectionListContainer">
+    @Html.Partial("_ShowSectionList", Model) 
+</div>
